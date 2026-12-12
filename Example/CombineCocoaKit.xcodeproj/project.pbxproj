@@ -3,11 +3,12 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 46;
+	objectVersion = 54;
 	objects = {
 
 /* Begin PBXBuildFile section */
-		47404D3A56C525CD2B39CDB0 /* Pods_CombineCocoaKit_Tests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 314648A5695BDEA0FF7E6B74 /* Pods_CombineCocoaKit_Tests.framework */; };
+		A1B2C3D41AFB9204008FA701 /* SnapKit in Frameworks */ = {isa = PBXBuildFile; productRef = A1B2C3D41AFB9204008FA711 /* SnapKit */; };
+		A1B2C3D41AFB9204008FA702 /* CombineCocoaKit in Frameworks */ = {isa = PBXBuildFile; productRef = A1B2C3D41AFB9204008FA712 /* CombineCocoaKit */; };
 		607FACD61AFB9204008FA782 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607FACD51AFB9204008FA782 /* AppDelegate.swift */; };
 		607FACD81AFB9204008FA782 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607FACD71AFB9204008FA782 /* ViewController.swift */; };
 		607FACDB1AFB9204008FA782 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 607FACD91AFB9204008FA782 /* Main.storyboard */; };
@@ -31,7 +32,6 @@
 		7B5F3AE62D255C4C0067258B /* TestPublisherViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B5F3AD12D255C4C0067258B /* TestPublisherViewController.swift */; };
 		7B5F3AE72D255C4C0067258B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7B5F3AC02D255C4C0067258B /* Assets.xcassets */; };
 		7B5F3AE82D255C4C0067258B /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 7B5F3AC22D255C4C0067258B /* LaunchScreen.storyboard */; };
-		AD081F55EDEEF4334F15C9E2 /* Pods_CombineCocoaKit_Example.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4253E6C183974FBC113714C0 /* Pods_CombineCocoaKit_Example.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -45,10 +45,6 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		0727061C399CEC2F50C40E60 /* Pods-CombineCocoaKit_Example.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-CombineCocoaKit_Example.debug.xcconfig"; path = "Target Support Files/Pods-CombineCocoaKit_Example/Pods-CombineCocoaKit_Example.debug.xcconfig"; sourceTree = "<group>"; };
-		314648A5695BDEA0FF7E6B74 /* Pods_CombineCocoaKit_Tests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_CombineCocoaKit_Tests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		4253E6C183974FBC113714C0 /* Pods_CombineCocoaKit_Example.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_CombineCocoaKit_Example.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		4B471C5DF9616E03EE7317CC /* Pods-CombineCocoaKit_Tests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-CombineCocoaKit_Tests.release.xcconfig"; path = "Target Support Files/Pods-CombineCocoaKit_Tests/Pods-CombineCocoaKit_Tests.release.xcconfig"; sourceTree = "<group>"; };
 		54AFE8C7A26543566D5765E4 /* README.md */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = ../README.md; sourceTree = "<group>"; };
 		607FACD01AFB9204008FA782 /* CombineCocoaKit_Example.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CombineCocoaKit_Example.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		607FACD41AFB9204008FA782 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -78,9 +74,8 @@
 		7B5F3AD22D255C4C0067258B /* TestTextViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestTextViewController.swift; sourceTree = "<group>"; };
 		7B5F3AD32D255C4C0067258B /* TestUIControlViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestUIControlViewController.swift; sourceTree = "<group>"; };
 		7B5F3AD42D255C4C0067258B /* TestWebViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestWebViewController.swift; sourceTree = "<group>"; };
-		8C539FCCC7F7D53ABA8B15BE /* Pods-CombineCocoaKit_Tests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-CombineCocoaKit_Tests.debug.xcconfig"; path = "Target Support Files/Pods-CombineCocoaKit_Tests/Pods-CombineCocoaKit_Tests.debug.xcconfig"; sourceTree = "<group>"; };
 		AC042C551C94F96A2B47DD98 /* LICENSE */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; name = LICENSE; path = ../LICENSE; sourceTree = "<group>"; };
-		C6FF6357A98C15F8EF6B51A6 /* Pods-CombineCocoaKit_Example.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-CombineCocoaKit_Example.release.xcconfig"; path = "Target Support Files/Pods-CombineCocoaKit_Example/Pods-CombineCocoaKit_Example.release.xcconfig"; sourceTree = "<group>"; };
+		A1B2C3D41AFB9204008FA730 /* Package.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Package.swift; path = ../Package.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -88,7 +83,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				AD081F55EDEEF4334F15C9E2 /* Pods_CombineCocoaKit_Example.framework in Frameworks */,
+				A1B2C3D41AFB9204008FA701 /* SnapKit in Frameworks */,
+				A1B2C3D41AFB9204008FA702 /* CombineCocoaKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -96,7 +92,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				47404D3A56C525CD2B39CDB0 /* Pods_CombineCocoaKit_Tests.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -110,8 +105,6 @@
 				607FACD21AFB9204008FA782 /* Example for CombineCocoaKit */,
 				607FACE81AFB9204008FA782 /* Tests */,
 				607FACD11AFB9204008FA782 /* Products */,
-				912305DB243F15F5FF0AC1C0 /* Pods */,
-				D3FDB9A6D551EBE44D637574 /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -181,6 +174,7 @@
 			isa = PBXGroup;
 			children = (
 				6B34D7ABB304B68F486F76D8 /* CombineCocoaKit.podspec */,
+				A1B2C3D41AFB9204008FA730 /* Package.swift */,
 				54AFE8C7A26543566D5765E4 /* README.md */,
 				AC042C551C94F96A2B47DD98 /* LICENSE */,
 			);
@@ -198,26 +192,6 @@
 			path = Signup;
 			sourceTree = "<group>";
 		};
-		912305DB243F15F5FF0AC1C0 /* Pods */ = {
-			isa = PBXGroup;
-			children = (
-				0727061C399CEC2F50C40E60 /* Pods-CombineCocoaKit_Example.debug.xcconfig */,
-				C6FF6357A98C15F8EF6B51A6 /* Pods-CombineCocoaKit_Example.release.xcconfig */,
-				8C539FCCC7F7D53ABA8B15BE /* Pods-CombineCocoaKit_Tests.debug.xcconfig */,
-				4B471C5DF9616E03EE7317CC /* Pods-CombineCocoaKit_Tests.release.xcconfig */,
-			);
-			path = Pods;
-			sourceTree = "<group>";
-		};
-		D3FDB9A6D551EBE44D637574 /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-				4253E6C183974FBC113714C0 /* Pods_CombineCocoaKit_Example.framework */,
-				314648A5695BDEA0FF7E6B74 /* Pods_CombineCocoaKit_Tests.framework */,
-			);
-			name = Frameworks;
-			sourceTree = "<group>";
-		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -225,17 +199,19 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 607FACEF1AFB9204008FA782 /* Build configuration list for PBXNativeTarget "CombineCocoaKit_Example" */;
 			buildPhases = (
-				2F7320E806F56C9A7891A10A /* [CP] Check Pods Manifest.lock */,
 				607FACCC1AFB9204008FA782 /* Sources */,
 				607FACCD1AFB9204008FA782 /* Frameworks */,
 				607FACCE1AFB9204008FA782 /* Resources */,
-				188196CB97CCB5A975D9AE1A /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			name = CombineCocoaKit_Example;
+			packageProductDependencies = (
+				A1B2C3D41AFB9204008FA711 /* SnapKit */,
+				A1B2C3D41AFB9204008FA712 /* CombineCocoaKit */,
+			);
 			productName = CombineCocoaKit;
 			productReference = 607FACD01AFB9204008FA782 /* CombineCocoaKit_Example.app */;
 			productType = "com.apple.product-type.application";
@@ -244,7 +220,6 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 607FACF21AFB9204008FA782 /* Build configuration list for PBXNativeTarget "CombineCocoaKit_Tests" */;
 			buildPhases = (
-				CDFBADCD893A7500D58612F2 /* [CP] Check Pods Manifest.lock */,
 				607FACE11AFB9204008FA782 /* Sources */,
 				607FACE21AFB9204008FA782 /* Frameworks */,
 				607FACE31AFB9204008FA782 /* Resources */,
@@ -290,6 +265,10 @@
 				Base,
 			);
 			mainGroup = 607FACC71AFB9204008FA782;
+			packageReferences = (
+				A1B2C3D41AFB9204008FA721 /* XCRemoteSwiftPackageReference "SnapKit" */,
+				A1B2C3D41AFB9204008FA722 /* XCLocalSwiftPackageReference ".." */,
+			);
 			productRefGroup = 607FACD11AFB9204008FA782 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -320,72 +299,6 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
-/* Begin PBXShellScriptBuildPhase section */
-		188196CB97CCB5A975D9AE1A /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-CombineCocoaKit_Example/Pods-CombineCocoaKit_Example-frameworks.sh",
-				"${BUILT_PRODUCTS_DIR}/CombineCocoaKit/CombineCocoaKit.framework",
-				"${BUILT_PRODUCTS_DIR}/SnapKit/SnapKit.framework",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputPaths = (
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/CombineCocoaKit.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SnapKit.framework",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-CombineCocoaKit_Example/Pods-CombineCocoaKit_Example-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		2F7320E806F56C9A7891A10A /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-CombineCocoaKit_Example-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-		CDFBADCD893A7500D58612F2 /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-CombineCocoaKit_Tests-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		607FACCC1AFB9204008FA782 /* Sources */ = {
@@ -489,7 +402,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 9.3;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
@@ -535,7 +448,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 9.3;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
 				SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule";
@@ -545,7 +458,6 @@
 		};
 		607FACF01AFB9204008FA782 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 0727061C399CEC2F50C40E60 /* Pods-CombineCocoaKit_Example.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				INFOPLIST_FILE = CombineCocoaKit/Info.plist;
@@ -561,7 +473,6 @@
 		};
 		607FACF11AFB9204008FA782 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = C6FF6357A98C15F8EF6B51A6 /* Pods-CombineCocoaKit_Example.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				INFOPLIST_FILE = CombineCocoaKit/Info.plist;
@@ -577,7 +488,6 @@
 		};
 		607FACF31AFB9204008FA782 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 8C539FCCC7F7D53ABA8B15BE /* Pods-CombineCocoaKit_Tests.debug.xcconfig */;
 			buildSettings = {
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(PLATFORM_DIR)/Developer/Library/Frameworks",
@@ -600,7 +510,6 @@
 		};
 		607FACF41AFB9204008FA782 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 4B471C5DF9616E03EE7317CC /* Pods-CombineCocoaKit_Tests.release.xcconfig */;
 			buildSettings = {
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(PLATFORM_DIR)/Developer/Library/Frameworks",
@@ -648,6 +557,36 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+/* Begin XCLocalSwiftPackageReference section */
+		A1B2C3D41AFB9204008FA722 /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		A1B2C3D41AFB9204008FA721 /* XCRemoteSwiftPackageReference "SnapKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/SnapKit/SnapKit.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.7.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A1B2C3D41AFB9204008FA712 /* CombineCocoaKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A1B2C3D41AFB9204008FA722 /* XCLocalSwiftPackageReference ".." */;
+			productName = CombineCocoaKit;
+		};
+		A1B2C3D41AFB9204008FA711 /* SnapKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A1B2C3D41AFB9204008FA721 /* XCRemoteSwiftPackageReference "SnapKit" */;
+			productName = SnapKit;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 607FACC81AFB9204008FA782 /* Project object */;
 }
