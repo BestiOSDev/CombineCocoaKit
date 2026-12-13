@@ -44,24 +44,24 @@ extension LCombineXWrapper where Base: UITextField {
     /// Reactive wrapper for `delegate` message.
     public var didBeginEditing: AnyPublisher<UITextField, Never> {
         let selector = #selector(UITextFieldDelegate.textFieldDidBeginEditing(_:))
-        return self.proxy.intercept(selector).map { values in
-            return values[0] as? UITextField ?? UITextField()
+        return self.proxy.intercept(selector).compactMap { values in
+            values[0] as? UITextField
         }.eraseToAnyPublisher()
     }
 
     /// Reactive wrapper for `delegate` message.
     public var didEndEditing: AnyPublisher<UITextField, Never> {
         let selector = #selector(UITextFieldDelegate.textFieldDidEndEditing(_:))
-        return self.proxy.intercept(selector).map { values in
-            return values[0] as? UITextField ?? UITextField()
+        return self.proxy.intercept(selector).compactMap { values in
+            values[0] as? UITextField
         }.eraseToAnyPublisher()
     }
     
     /// Reactive wrapper for `delegate` message.
     public var didChangeSelection: AnyPublisher<UITextField, Never> {
         let selector = #selector(UITextFieldDelegate.textFieldDidChangeSelection(_:))
-        return self.proxy.intercept(selector).map { values in
-            return values[0] as? UITextField ?? UITextField()
+        return self.proxy.intercept(selector).compactMap { values in
+            values[0] as? UITextField
         }.eraseToAnyPublisher()
     }
     

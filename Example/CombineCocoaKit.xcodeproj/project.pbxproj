@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		A9B8C7D62F10000100000001 /* DelegateProxyCoexistenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9B8C7D62F10000100000002 /* DelegateProxyCoexistenceTests.swift */; };
 		A9B8C7D62F10000100000004 /* ControlTargetPublisherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9B8C7D62F10000100000005 /* ControlTargetPublisherTests.swift */; };
+		A9B8C7D62F10000100000008 /* RiskVerificationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9B8C7D62F10000100000009 /* RiskVerificationTests.swift */; };
 		A1B2C3D41AFB9204008FA701 /* SnapKit in Frameworks */ = {isa = PBXBuildFile; productRef = A1B2C3D41AFB9204008FA711 /* SnapKit */; };
 		A1B2C3D41AFB9204008FA702 /* CombineCocoaKit in Frameworks */ = {isa = PBXBuildFile; productRef = A1B2C3D41AFB9204008FA712 /* CombineCocoaKit */; };
 		A9B8C7D62F10000100000006 /* CombineCocoaKitExports.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9B8C7D62F10000100000007 /* CombineCocoaKitExports.swift */; };
@@ -50,6 +51,7 @@
 /* Begin PBXFileReference section */
 		A9B8C7D62F10000100000002 /* DelegateProxyCoexistenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DelegateProxyCoexistenceTests.swift; sourceTree = "<group>"; };
 		A9B8C7D62F10000100000005 /* ControlTargetPublisherTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlTargetPublisherTests.swift; sourceTree = "<group>"; };
+		A9B8C7D62F10000100000009 /* RiskVerificationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RiskVerificationTests.swift; sourceTree = "<group>"; };
 		A9B8C7D62F10000100000007 /* CombineCocoaKitExports.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CombineCocoaKitExports.swift; sourceTree = "<group>"; };
 		54AFE8C7A26543566D5765E4 /* README.md */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = ../README.md; sourceTree = "<group>"; };
 		607FACD01AFB9204008FA782 /* CombineCocoaKit_Example.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CombineCocoaKit_Example.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -166,6 +168,7 @@
 			children = (
 				A9B8C7D62F10000100000002 /* DelegateProxyCoexistenceTests.swift */,
 				A9B8C7D62F10000100000005 /* ControlTargetPublisherTests.swift */,
+				A9B8C7D62F10000100000009 /* RiskVerificationTests.swift */,
 				607FACE91AFB9204008FA782 /* Supporting Files */,
 			);
 			path = Tests;
@@ -346,6 +349,7 @@
 			files = (
 				A9B8C7D62F10000100000001 /* DelegateProxyCoexistenceTests.swift in Sources */,
 				A9B8C7D62F10000100000004 /* ControlTargetPublisherTests.swift in Sources */,
+				A9B8C7D62F10000100000008 /* RiskVerificationTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

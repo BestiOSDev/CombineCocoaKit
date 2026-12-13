@@ -8,9 +8,6 @@
 import UIKit
 import Combine
 
-@available(iOS 13.0, *)
-extension UIScrollView: LCombineXCompatible { }
-
 // swiftlint:disable force_cast
 @available(iOS 13.0, *)
 public extension LCombineXWrapper where Base: UIScrollView {

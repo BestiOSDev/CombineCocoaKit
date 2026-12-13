@@ -36,32 +36,32 @@ extension LCombineXWrapper where Base: UITextView {
     /// Reactive wrapper for `delegate` message.
     public var didBeginEditing: AnyPublisher<UITextView, Never> {
         let selector = #selector(UITextViewDelegate.textViewDidBeginEditing(_:))
-        return self.proxy.intercept(selector).map { values in
-            return values[0] as? UITextView ?? UITextView()
+        return self.proxy.intercept(selector).compactMap { values in
+            values[0] as? UITextView
         }.eraseToAnyPublisher()
     }
 
     /// Reactive wrapper for `delegate` message.
     public var didEndEditing: AnyPublisher<UITextView, Never> {
         let selector = #selector(UITextViewDelegate.textViewDidEndEditing(_:))
-        return self.proxy.intercept(selector).map { values in
-            return values[0] as? UITextView ?? UITextView()
+        return self.proxy.intercept(selector).compactMap { values in
+            values[0] as? UITextView
         }.eraseToAnyPublisher()
     }
 
     /// Reactive wrapper for `delegate` message.
     public var didChange: AnyPublisher<UITextView, Never> {
         let selector = #selector(UITextViewDelegate.textViewDidChange(_:))
-        return self.proxy.intercept(selector).map { values in
-            return values[0] as? UITextView ?? UITextView()
+        return self.proxy.intercept(selector).compactMap { values in
+            values[0] as? UITextView
         }.eraseToAnyPublisher()
     }
 
     /// Reactive wrapper for `delegate` message.
     public var didChangeSelection: AnyPublisher<UITextView, Never> {
         let selector = #selector(UITextViewDelegate.textViewDidChangeSelection(_:))
-        return self.proxy.intercept(selector).map { values in
-            return values[0] as? UITextView ?? UITextView()
+        return self.proxy.intercept(selector).compactMap { values in
+            values[0] as? UITextView
         }.eraseToAnyPublisher()
     }
     

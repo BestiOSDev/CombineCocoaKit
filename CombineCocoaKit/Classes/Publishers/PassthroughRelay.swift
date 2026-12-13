@@ -7,6 +7,7 @@
 //
 
 import Combine
+import Foundation
 
 /*
  向下游订阅者广播值的中继。
@@ -20,6 +21,7 @@ import Combine
 @available(OSX 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 public class PassthroughRelay<Output>: Relay {
     private let storage: PassthroughSubject<Output, Never>
+    private let lock = NSRecursiveLock()
     private var subscriptions = [Subscription<PassthroughSubject<Output, Never>,
                                               AnySubscriber<Output, Never>>]()
 
@@ -39,7 +41,15 @@ public class PassthroughRelay<Output>: Relay {
 
     public func receive<S: Subscriber>(subscriber: S) where Output == S.Input, Failure == S.Failure {
         let subscription = Subscription(upstream: storage, downstream: AnySubscriber(subscriber))
-        self.subscriptions.append(subscription)
+        subscription.removeFromParent = { [weak self, weak subscription] in
+            guard let self, let subscription else { return }
+            self.lock.lock()
+            defer { self.lock.unlock() }
+            self.subscriptions.removeAll { $0 === subscription }
+        }
+        lock.lock()
+        subscriptions.append(subscription)
+        lock.unlock()
         subscriber.receive(subscription: subscription)
     }
 
@@ -52,8 +62,12 @@ public class PassthroughRelay<Output>: Relay {
     }
 
     deinit {
+        lock.lock()
+        let pending = subscriptions
+        subscriptions.removeAll()
+        lock.unlock()
         // Send a finished event upon dealloation
-        subscriptions.forEach { $0.forceFinish() }
+        pending.forEach { $0.forceFinish() }
     }
 }
 
@@ -61,6 +75,7 @@ public class PassthroughRelay<Output>: Relay {
 private extension PassthroughRelay {
     class Subscription<Upstream: Publisher, Downstream: Subscriber>: Combine.Subscription where Upstream.Output == Downstream.Input, Upstream.Failure == Downstream.Failure {
         private var sink: Sink<Upstream, Downstream>?
+        fileprivate var removeFromParent: (() -> Void)?
         var shouldForwardCompletion: Bool {
             get { sink?.shouldForwardCompletion ?? false }
             set { sink?.shouldForwardCompletion = newValue }
@@ -76,6 +91,7 @@ private extension PassthroughRelay {
         func forceFinish() {
             self.sink?.shouldForwardCompletion = true
             self.sink?.receive(completion: .finished)
+            self.sink = nil
         }
 
         func request(_ demand: Subscribers.Demand) {
@@ -83,7 +99,11 @@ private extension PassthroughRelay {
         }
 
         func cancel() {
+            sink?.cancelUpstream()
             sink = nil
+            let remove = removeFromParent
+            removeFromParent = nil
+            remove?()
         }
     }
 }

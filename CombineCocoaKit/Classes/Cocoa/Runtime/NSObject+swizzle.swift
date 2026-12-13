@@ -31,7 +31,7 @@ extension NSObject {
             let subclassBox = _AnyCXWrapper(subclass as AnyObject)
             if subclassBox.getAssociated(for: hasSwizzledKey) == nil {
                 subclassBox.setAssociated(true, for: hasSwizzledKey)
-                
+
                 for (selector, body) in pairs {
                     let method = class_getInstanceMethod(subclass, selector)!
                     let typeEncoding = method_getTypeEncoding(method)!

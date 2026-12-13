@@ -83,21 +83,23 @@ public final class ReplaySubject<Output, Failure: Error>: Subject {
     }
 
     public func receive<Subscriber: Combine.Subscriber>(subscriber: Subscriber) where Failure == Subscriber.Failure, Output == Subscriber.Input {
+        lock.lock()
+        defer { lock.unlock() }
+
         let subscriberIdentifier = subscriber.combineIdentifier
 
         let subscription = Subscription(downstream: AnySubscriber(subscriber)) { [weak self] in
             self?.completeSubscriber(withIdentifier: subscriberIdentifier)
         }
 
-        do {
-            lock.lock()
-            defer { lock.unlock() }
-
-            subscription.replay(buffer, completion: completion)
+        // 已经完成后只重放缓存和完成事件，不再进入活跃订阅列表。
+        if isActive {
             subscriptions.append(subscription)
         }
 
+        // 先把 subscription 交给下游并让它声明 demand，再重放缓存。
         subscriber.receive(subscription: subscription)
+        subscription.replay(buffer, completion: completion)
     }
 
     private func completeSubscriber(withIdentifier subscriberIdentifier: CombineIdentifier) {

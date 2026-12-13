@@ -8,9 +8,6 @@ import UIKit
 import Combine
 
 @available(iOS 13.0, *)
-extension UIActivityIndicatorView: LCombineXCompatible { }
-
-@available(iOS 13.0, *)
 extension LCombineXWrapper where Base: UIActivityIndicatorView {
     /// Bindable sink for `startAnimating()`, `stopAnimating()` methods. 支持单向绑定
     ///  $isLoading.bind(to: activityView.lx.isAnimating).store(in: &cancellables)

@@ -19,17 +19,11 @@ extension Publishers {
         typealias Failure = Upstream.Failure
         
         public let upstream: Upstream
-        
-        private let subject: PassthroughSubject<Output, Failure>
+        private let lifetime: Lifetime
         
         init(upstream: Upstream, lifetime: Lifetime) {
-            let subject = PassthroughSubject<Output, Failure>()
             self.upstream = upstream
-            self.subject = subject
-            upstream.subscribe(AnySubscriber(subject))
-            lifetime.subscribe(AnySubscriber(receiveCompletion: { _ in
-                subject.send(completion: .finished)
-            }))
+            self.lifetime = lifetime
         }
         
         init(upstream: Upstream, object: AnyObject) {
@@ -37,7 +31,31 @@ extension Publishers {
         }
         
         func receive<S>(subscriber: S) where S : Subscriber, Failure == S.Failure, Output == S.Input {
-            self.subject.receive(subscriber: subscriber)
+            let lifetimeEnd = PassthroughSubject<Void, Never>()
+            let lifetimeSubscription = LifetimeSubscription()
+            lifetimeSubscription.cancellable = lifetime.sink(receiveCompletion: { _ in
+                lifetimeEnd.send(())
+            }, receiveValue: { _ in
+                lifetimeEnd.send(())
+            })
+
+            upstream
+                .prefix(untilOutputFrom: lifetimeEnd)
+                .handleEvents(
+                    receiveCompletion: { _ in lifetimeSubscription.cancel() },
+                    receiveCancel: { lifetimeSubscription.cancel() }
+                )
+                .subscribe(subscriber)
         }
+    }
+}
+
+/// 把 lifetime 订阅留在下游订阅链上，下游 cancel 时一并取消。
+private final class LifetimeSubscription {
+    var cancellable: AnyCancellable?
+
+    func cancel() {
+        cancellable?.cancel()
+        cancellable = nil
     }
 }

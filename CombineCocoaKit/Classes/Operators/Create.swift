@@ -116,15 +116,27 @@ private extension Publishers.Create {
     class Subscription<Downstream: Combine.Subscriber>: Combine.Subscription where Output == Downstream.Input, Failure == Downstream.Failure {
         private let buffer: DemandBuffer<Downstream>
         private var cancelable: Cancellable?
+        private var isCompleted = false
 
         init(factory: @escaping SubscriberHandler,
              downstream: Downstream) {
             self.buffer = DemandBuffer(subscriber: downstream)
+            self.cancelable = nil
 
-            let subscriber = Subscriber(onValue: { [weak self] in _ = self?.buffer.buffer(value: $0) },
-                                        onCompletion: { [weak self] in self?.buffer.complete(completion: $0) })
+            let subscriber = Subscriber(onValue: { [weak self] in
+                _ = self?.buffer.buffer(value: $0)
+            }, onCompletion: { [weak self] completion in
+                self?.finish(completion)
+            })
 
-            self.cancelable = factory(subscriber)
+            // 工厂可能在返回前就同步 send(completion:)。此时 cancelable 还没赋值，
+            // 先记下完成状态，等工厂返回后再取消它。
+            let created = factory(subscriber)
+            if isCompleted {
+                created.cancel()
+            } else {
+                self.cancelable = created
+            }
         }
 
         func request(_ demand: Subscribers.Demand) {
@@ -132,7 +144,20 @@ private extension Publishers.Create {
         }
 
         func cancel() {
-            self.cancelable?.cancel()
+            let created = cancelable
+            cancelable = nil
+            created?.cancel()
+        }
+
+        private func finish(_ completion: Subscribers.Completion<Failure>) {
+            guard !isCompleted else { return }
+            isCompleted = true
+            buffer.complete(completion: completion)
+            cancel()
+        }
+
+        deinit {
+            cancel()
         }
     }
 }

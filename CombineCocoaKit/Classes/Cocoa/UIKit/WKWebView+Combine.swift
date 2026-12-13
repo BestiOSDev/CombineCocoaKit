@@ -8,9 +8,6 @@ import WebKit
 import Combine
 
 @available(iOS 13.0, *)
-extension WKWebView: LCombineXCompatible { }
-
-@available(iOS 13.0, *)
 public extension LCombineXWrapper where Base: WKWebView {
     private var proxy: WKWebViewNavigationDelegate {
         return .proxy(for: base,
@@ -21,34 +18,39 @@ public extension LCombineXWrapper where Base: WKWebView {
     /// Reactive wrapper for `navigationDelegate` message.
     var didCommit: AnyPublisher<WKNavigation, Never> {
         let selector = #selector(WKNavigationDelegate.webView(_:didCommit:))
-        return self.proxy.intercept(selector).map { values in
-            values[1] as? WKNavigation ?? WKNavigation()
+        return self.proxy.intercept(selector).compactMap { values in
+            values[1] as? WKNavigation
         }.eraseToAnyPublisher()
     }
     
     /// Reactive wrapper for `navigationDelegate` message.
     var didStartLoad: AnyPublisher<WKNavigation, Never> {
         let selector = #selector(WKNavigationDelegate.webView(_:didStartProvisionalNavigation:))
-        return self.proxy.intercept(selector).map { values in
-            values[1] as? WKNavigation ?? WKNavigation()
+        return self.proxy.intercept(selector).compactMap { values in
+            values[1] as? WKNavigation
         }.eraseToAnyPublisher()
     }
 
     /// Reactive wrapper for `navigationDelegate` message.
     var didFinishLoad: AnyPublisher<WKNavigation, Never> {
         let selector = #selector(WKNavigationDelegate.webView(_:didFinish:))
-        return self.proxy.intercept(selector).map { values in
-            values[1] as? WKNavigation ?? WKNavigation()
+        return self.proxy.intercept(selector).compactMap { values in
+            values[1] as? WKNavigation
         }.eraseToAnyPublisher()
     }
 
     /// Reactive wrapper for `navigationDelegate` message.
-    var didFailLoad: AnyPublisher<(WKNavigation, Error), Never> {
-        let selector = #selector(WKNavigationDelegate.webView(_:didFailProvisionalNavigation:withError:))
-        return self.proxy.intercept(selector).map { values in
-            let navigation = values[1] as? WKNavigation ?? WKNavigation()
-            let error = values[2] as? Error ?? NSError(domain: "未知错误", code: 0, userInfo: nil)
-            return (navigation, error)
+    /// 同时覆盖 provisional 失败和已提交导航的 `didFail:withError:`。
+    var didFailLoad: AnyPublisher<(WKNavigation?, Error), Never> {
+        let provisional = #selector(WKNavigationDelegate.webView(_:didFailProvisionalNavigation:withError:))
+        let committed = #selector(WKNavigationDelegate.webView(_:didFail:withError:))
+        let provisionalFailures: AnyPublisher<[Any?], Never> = self.proxy.intercept(provisional)
+        let committedFailures: AnyPublisher<[Any?], Never> = self.proxy.intercept(committed)
+        let failures = provisionalFailures.merge(with: committedFailures)
+        return failures.compactMap { values -> (WKNavigation?, Error)? in
+            guard values.count > 2, let error = values[2] as? Error else { return nil }
+            // 不要用 WKNavigation() 填空：它不是可公开构造的对象，释放时会在 dealloc 里崩溃。
+            return (values[1] as? WKNavigation, error)
         }.eraseToAnyPublisher()
     }
 }
@@ -73,5 +75,11 @@ private class WKWebViewNavigationDelegate: DelegateProxy<WKNavigationDelegate>, 
     @objc func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: any Error) {
         notifyIntercepted(#selector(WKNavigationDelegate.webView(_:didFailProvisionalNavigation:withError:)), arguments: [webView, navigation as Any, error])
         forwardee?.webView?(webView, didFailProvisionalNavigation: navigation, withError: error)
+    }
+
+    @objc func webView(_ webView: WKWebView, didFail navigation: WKNavigation?, withError error: any Error) {
+        // navigation 在 UIKit 里是可空的。隐式解包后再 `as Any` 会在 nil 时崩溃。
+        notifyIntercepted(#selector(WKNavigationDelegate.webView(_:didFail:withError:)), arguments: [webView, navigation, error])
+        forwardee?.webView?(webView, didFail: navigation, withError: error)
     }
 }

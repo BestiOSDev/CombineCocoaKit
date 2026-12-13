@@ -8,9 +8,6 @@ import UIKit
 import Combine
 
 @available(iOS 13.0, *)
-extension UIControl: LCombineXCompatible { }
-
-@available(iOS 13.0, *)
 public extension LCombineXWrapper where Base: UIControl {
     /// 给 UIControl 及其子类添加点击事件
     /// - Parameter events: 事件类型

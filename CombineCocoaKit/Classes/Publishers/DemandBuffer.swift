@@ -62,6 +62,9 @@ class DemandBuffer<S: Subscriber> {
     ///
     /// - parameter completion: Completion event
     func complete(completion: Subscribers.Completion<S.Failure>) {
+        lock.lock()
+        defer { lock.unlock() }
+
         precondition(self.completion == nil,
                      "Completion have already occured, which is quite awkward 🥺")
 
@@ -102,9 +105,9 @@ class DemandBuffer<S: Subscriber> {
             demandState.processed += 1
         }
 
-        if let completion = completion {
-            // Completion event was already sent
-            buffer = []
+        // 背压下 buffer 里可能还有未按 demand 发出的元素。
+        // 必须等这些元素被消费完，才能把 completion 交给下游。
+        if buffer.isEmpty, let completion = completion {
             demandState = .init()
             self.completion = nil
             subscriber.receive(completion: completion)

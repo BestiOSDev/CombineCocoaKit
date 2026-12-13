@@ -7,6 +7,7 @@
 //
 
 import Combine
+import Foundation
 /*
  removeDuplicates 操作符将阻止 Observable 发出相同的元素。如果后一个元素和前一个元素是相同的，那么这个元素将不会被发出来。如果后一个元素和前一个元素不相同，那么这个元素才会被发出来。
  removeAllDuplicates 如果后一个元素和之前发送过所有元素中有相同的，那么这个元素不会被发送出来。非常适合数组和字典元素去重后处理，保证数据的唯一性。
@@ -22,9 +23,18 @@ public extension Publisher where Output: Hashable {
     ///         that emit a large number of unique value events.
     ///
     /// - returns: A publisher that consumes duplicate values across all previous emissions from upstream.
-    func removeAllDuplicates() -> Publishers.Filter<Self> {
-        var seen = Set<Output>()
-        return filter { incoming in seen.insert(incoming).inserted }
+    func removeAllDuplicates() -> AnyPublisher<Output, Failure> {
+        Deferred<AnyPublisher<Output, Failure>> {
+            let lock = NSRecursiveLock()
+            var seen = Set<Output>()
+            return self.filter { incoming in
+                lock.lock()
+                defer { lock.unlock() }
+                return seen.insert(incoming).inserted
+            }
+            .eraseToAnyPublisher()
+        }
+        .eraseToAnyPublisher()
     }
 }
 
@@ -36,7 +46,7 @@ public extension Publisher where Output: Equatable {
     ///         this operator with caution, when handling publishers that emit a large number of unique value events.
     ///
     /// - returns: A publisher that consumes duplicate values across all previous emissions from upstream.
-    func removeAllDuplicates() -> Publishers.Filter<Self> {
+    func removeAllDuplicates() -> AnyPublisher<Output, Failure> {
         removeAllDuplicates(by: ==)
     }
 }
@@ -56,15 +66,22 @@ public extension Publisher {
     ///
     /// - returns: A publisher that consumes duplicate values across all previous emissions from upstream
     ///            (signaled with `by`).
-    func removeAllDuplicates(by comparator: @escaping (Output, Output) -> Bool) -> Publishers.Filter<Self> {
-        var seen = [Output]()
-        return filter { incoming in
-            if seen.contains(where: { comparator($0, incoming) }) {
-                return false
-            } else {
+    func removeAllDuplicates(by comparator: @escaping (Output, Output) -> Bool) -> AnyPublisher<Output, Failure> {
+        // 每次订阅各自持有一份 seen，避免多个订阅者共享去重状态。
+        Deferred<AnyPublisher<Output, Failure>> {
+            let lock = NSRecursiveLock()
+            var seen = [Output]()
+            return self.filter { incoming in
+                lock.lock()
+                defer { lock.unlock() }
+                if seen.contains(where: { comparator($0, incoming) }) {
+                    return false
+                }
                 seen.append(incoming)
                 return true
             }
+            .eraseToAnyPublisher()
         }
+        .eraseToAnyPublisher()
     }
 }

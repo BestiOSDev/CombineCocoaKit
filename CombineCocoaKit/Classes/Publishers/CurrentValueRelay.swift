@@ -7,6 +7,7 @@
 //
 
 import Combine
+import Foundation
 
 /*
  封装单个值并在值更改时发布新元素的中继。
@@ -20,6 +21,7 @@ import Combine
 public class CurrentValueRelay<Output>: Relay {
     public var value: Output { storage.value }
     private let storage: CurrentValueSubject<Output, Never>
+    private let lock = NSRecursiveLock()
     private var subscriptions = [Subscription<CurrentValueSubject<Output, Never>,
                                               AnySubscriber<Output, Never>>]()
 
@@ -39,7 +41,15 @@ public class CurrentValueRelay<Output>: Relay {
 
     public func receive<S: Subscriber>(subscriber: S) where Output == S.Input, Failure == S.Failure {
         let subscription = Subscription(upstream: storage, downstream: AnySubscriber(subscriber))
-        self.subscriptions.append(subscription)
+        subscription.removeFromParent = { [weak self, weak subscription] in
+            guard let self, let subscription else { return }
+            self.lock.lock()
+            defer { self.lock.unlock() }
+            self.subscriptions.removeAll { $0 === subscription }
+        }
+        lock.lock()
+        subscriptions.append(subscription)
+        lock.unlock()
         subscriber.receive(subscription: subscription)
     }
 
@@ -52,8 +62,12 @@ public class CurrentValueRelay<Output>: Relay {
     }
 
     deinit {
+        lock.lock()
+        let pending = subscriptions
+        subscriptions.removeAll()
+        lock.unlock()
         // Send a finished event upon dealloation
-        subscriptions.forEach { $0.forceFinish() }
+        pending.forEach { $0.forceFinish() }
     }
 }
 
@@ -61,6 +75,7 @@ public class CurrentValueRelay<Output>: Relay {
 private extension CurrentValueRelay {
     class Subscription<Upstream: Publisher, Downstream: Subscriber>: Combine.Subscription where Upstream.Output == Downstream.Input, Upstream.Failure == Downstream.Failure {
         private var sink: Sink<Upstream, Downstream>?
+        fileprivate var removeFromParent: (() -> Void)?
         var shouldForwardCompletion: Bool {
             get { sink?.shouldForwardCompletion ?? false }
             set { sink?.shouldForwardCompletion = newValue }
@@ -84,7 +99,11 @@ private extension CurrentValueRelay {
         }
 
         func cancel() {
-            forceFinish()
+            sink?.cancelUpstream()
+            sink = nil
+            let remove = removeFromParent
+            removeFromParent = nil
+            remove?()
         }
     }
 }

@@ -20,9 +20,9 @@ public extension LCombineXWrapper where Base: UITableView {
     /// Combine wrapper for `tableView(_:willDisplay:forRowAt:)`
     var willDisplayCellPublisher: AnyPublisher<(cell: UITableViewCell, indexPath: IndexPath), Never> {
         let selector = #selector(UITableViewDelegate.tableView(_:willDisplay:forRowAt:))
-        return self.proxy.intercept(selector).map { values in
-            let cell = values[1] as? UITableViewCell ?? UITableViewCell()
-            let indexPath = values[2] as? IndexPath ?? IndexPath()
+        return self.proxy.intercept(selector).compactMap { values -> (cell: UITableViewCell, indexPath: IndexPath)? in
+            guard let cell = values[1] as? UITableViewCell,
+                  let indexPath = values[2] as? IndexPath else { return nil }
             return (cell, indexPath)
         }.eraseToAnyPublisher()
     }
@@ -30,9 +30,9 @@ public extension LCombineXWrapper where Base: UITableView {
     /// Combine wrapper for `tableView(_:willDisplayHeaderView:forSection:)`
     var willDisplayHeaderViewPublisher: AnyPublisher<(headerView: UIView, section: Int), Never> {
         let selector = #selector(UITableViewDelegate.tableView(_:willDisplayHeaderView:forSection:))
-        return self.proxy.intercept(selector).map { values in
-            let view = values[1] as? UIView ?? UIView()
-            let section = values[2] as? Int ?? 0
+        return self.proxy.intercept(selector).compactMap { values -> (headerView: UIView, section: Int)? in
+            guard let view = values[1] as? UIView,
+                  let section = values[2] as? Int else { return nil }
             return (view, section)
         }.eraseToAnyPublisher()
     }
@@ -40,9 +40,9 @@ public extension LCombineXWrapper where Base: UITableView {
     /// Combine wrapper for `tableView(_:willDisplayFooterView:forSection:)`
     var willDisplayFooterViewPublisher: AnyPublisher<(footerView: UIView, section: Int), Never> {
         let selector = #selector(UITableViewDelegate.tableView(_:willDisplayFooterView:forSection:))
-        return self.proxy.intercept(selector).map { values in
-            let view = values[1] as? UIView ?? UIView()
-            let section = values[2] as? Int ?? 0
+        return self.proxy.intercept(selector).compactMap { values -> (footerView: UIView, section: Int)? in
+            guard let view = values[1] as? UIView,
+                  let section = values[2] as? Int else { return nil }
             return (view, section)
         }.eraseToAnyPublisher()
     }
@@ -50,9 +50,9 @@ public extension LCombineXWrapper where Base: UITableView {
     /// Combine wrapper for `tableView(_:didEndDisplaying:forRowAt:)`
     var didEndDisplayingCellPublisher: AnyPublisher<(cell: UITableViewCell, indexPath: IndexPath), Never> {
         let selector = #selector(UITableViewDelegate.tableView(_:didEndDisplaying:forRowAt:))
-        return self.proxy.intercept(selector).map { values in
-            let cell = values[1] as? UITableViewCell ?? UITableViewCell()
-            let indexPath = values[2] as? IndexPath ?? IndexPath()
+        return self.proxy.intercept(selector).compactMap { values -> (cell: UITableViewCell, indexPath: IndexPath)? in
+            guard let cell = values[1] as? UITableViewCell,
+                  let indexPath = values[2] as? IndexPath else { return nil }
             return (cell, indexPath)
         }.eraseToAnyPublisher()
     }
@@ -60,9 +60,9 @@ public extension LCombineXWrapper where Base: UITableView {
     /// Combine wrapper for `tableView(_:didEndDisplayingHeaderView:forSection:)`
     var didEndDisplayingHeaderViewPublisher: AnyPublisher<(headerView: UIView, section: Int), Never> {
         let selector = #selector(UITableViewDelegate.tableView(_:didEndDisplayingHeaderView:forSection:))
-        return self.proxy.intercept(selector).map { values in
-            let view = values[1] as? UIView ?? UIView()
-            let section = values[2] as? Int ?? 0
+        return self.proxy.intercept(selector).compactMap { values -> (headerView: UIView, section: Int)? in
+            guard let view = values[1] as? UIView,
+                  let section = values[2] as? Int else { return nil }
             return (view, section)
         }.eraseToAnyPublisher()
     }
@@ -70,9 +70,9 @@ public extension LCombineXWrapper where Base: UITableView {
     /// Combine wrapper for `tableView(_:didEndDisplayingFooterView:forSection:)`
     var didEndDisplayingFooterViewPublisher: AnyPublisher<(footerView: UIView, section: Int), Never> {
         let selector = #selector(UITableViewDelegate.tableView(_:didEndDisplayingFooterView:forSection:))
-        return self.proxy.intercept(selector).map { values in
-            let view = values[1] as? UIView ?? UIView()
-            let section = values[2] as? Int ?? 0
+        return self.proxy.intercept(selector).compactMap { values -> (footerView: UIView, section: Int)? in
+            guard let view = values[1] as? UIView,
+                  let section = values[2] as? Int else { return nil }
             return (view, section)
         }.eraseToAnyPublisher()
     }
@@ -80,71 +80,63 @@ public extension LCombineXWrapper where Base: UITableView {
     /// Combine wrapper for `tableView(_:accessoryButtonTappedForRowWith:)`
     var itemAccessoryButtonTappedPublisher: AnyPublisher<IndexPath, Never> {
         let selector = #selector(UITableViewDelegate.tableView(_:accessoryButtonTappedForRowWith:))
-        return self.proxy.intercept(selector).map { values in
-            let indexPath = values[1] as? IndexPath ?? IndexPath()
-            return indexPath
+        return self.proxy.intercept(selector).compactMap { values in
+            values[1] as? IndexPath
         }.eraseToAnyPublisher()
     }
     
     /// Combine wrapper for `tableView(_:didHighlightRowAt:)`
     var didHighlightRowPublisher: AnyPublisher<IndexPath, Never> {
         let selector = #selector(UITableViewDelegate.tableView(_:didHighlightRowAt:))
-        return self.proxy.intercept(selector).map { values in
-            let indexPath = values[1] as? IndexPath ?? IndexPath()
-            return indexPath
+        return self.proxy.intercept(selector).compactMap { values in
+            values[1] as? IndexPath
         }.eraseToAnyPublisher()
     }
     
     /// Combine wrapper for `tableView(_:didUnHighlightRowAt:)`
     var didUnhighlightRowPublisher: AnyPublisher<IndexPath, Never> {
         let selector = #selector(UITableViewDelegate.tableView(_:didUnhighlightRowAt:))
-        return self.proxy.intercept(selector).map { values in
-            let indexPath = values[1] as? IndexPath ?? IndexPath()
-            return indexPath
+        return self.proxy.intercept(selector).compactMap { values in
+            values[1] as? IndexPath
         }.eraseToAnyPublisher()
     }
     
     /// Combine wrapper for `tableView(_:didSelectRowAt:)`
     var didSelectRowPublisher: AnyPublisher<IndexPath, Never> {
         let selector = #selector(UITableViewDelegate.tableView(_:didSelectRowAt:))
-        return self.proxy.intercept(selector).map { values in
-            let indexPath = values[1] as? IndexPath ?? IndexPath()
-            return indexPath
+        return self.proxy.intercept(selector).compactMap { values in
+            values[1] as? IndexPath
         }.eraseToAnyPublisher()
     }
     
     /// Combine wrapper for `tableView(_:didDeselectRowAt:)`
     var didDeselectRowPublisher: AnyPublisher<IndexPath, Never> {
         let selector = #selector(UITableViewDelegate.tableView(_:didDeselectRowAt:))
-        return self.proxy.intercept(selector).map { values in
-            let indexPath = values[1] as? IndexPath ?? IndexPath()
-            return indexPath
+        return self.proxy.intercept(selector).compactMap { values in
+            values[1] as? IndexPath
         }.eraseToAnyPublisher()
     }
     
     /// Combine wrapper for `tableView(_:willBeginEditingRowAt:)`
     var willBeginEditingRowPublisher: AnyPublisher<IndexPath, Never> {
         let selector = #selector(UITableViewDelegate.tableView(_:willBeginEditingRowAt:))
-        return self.proxy.intercept(selector).map { values in
-            let indexPath = values[1] as? IndexPath ?? IndexPath()
-            return indexPath
+        return self.proxy.intercept(selector).compactMap { values in
+            values[1] as? IndexPath
         }.eraseToAnyPublisher()
     }
     
     /// Combine wrapper for `tableView(_:didEndEditingRowAt:)`
     var didEndEditingRowPublisher: AnyPublisher<IndexPath, Never> {
         let selector = #selector(UITableViewDelegate.tableView(_:didEndEditingRowAt:))
-        return self.proxy.intercept(selector).map { values in
-            let indexPath = values[1] as? IndexPath ?? IndexPath()
-            return indexPath
+        return self.proxy.intercept(selector).compactMap { values in
+            values[1] as? IndexPath
         }.eraseToAnyPublisher()
     }
     
     var heightForRowAtPublisher: AnyPublisher<IndexPath, Never> {
         let selector = #selector(UITableViewDelegate.tableView(_:heightForRowAt:))
-        return self.proxy.intercept(selector).map { values in
-            let indexPath = values[1] as? IndexPath ?? IndexPath()
-            return indexPath
+        return self.proxy.intercept(selector).compactMap { values in
+            values[1] as? IndexPath
         }.eraseToAnyPublisher()
     }
 }

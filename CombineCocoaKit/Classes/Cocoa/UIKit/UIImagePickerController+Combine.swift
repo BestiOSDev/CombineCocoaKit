@@ -100,7 +100,7 @@ extension LCombineXWrapper where Base: UIImagePickerController {
 }
 
 @available(iOS 13.0, *)
-private class ImagePickerControllerDelegate: DelegateProxy<UIImagePickerControllerDelegate>, UIImagePickerControllerDelegate {
+private class ImagePickerControllerDelegate: DelegateProxy<UIImagePickerControllerDelegate>, UIImagePickerControllerDelegate, UINavigationControllerDelegate {
     @objc func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
         notifyIntercepted(#selector(UIImagePickerControllerDelegate.imagePickerControllerDidCancel(_:)), arguments: [picker])
         forwardee?.imagePickerControllerDidCancel?(picker)

@@ -36,7 +36,12 @@ class DelegateProxy<Delegate: NSObjectProtocol>: NSObject {
     }
 
     override func forwardingTarget(for selector: Selector!) -> Any? {
-        return interceptedSelectors.contains(selector) ? nil : forwardee
+        // Proxy 自己实现了该方法时由自己处理；否则即使在拦截列表里也转发给外部 delegate，
+        // 避免 responds(to:) 为 true 但没有实现、也没有转发目标时崩溃。
+        if interceptedSelectors.contains(selector), super.responds(to: selector) {
+            return nil
+        }
+        return forwardee
     }
 
     func intercept(_ selector: Selector) -> AnyPublisher<(), Never> {
@@ -70,7 +75,7 @@ class DelegateProxy<Delegate: NSObjectProtocol>: NSObject {
 
     override func responds(to selector: Selector!) -> Bool {
         if interceptedSelectors.contains(selector) {
-            return true
+            return super.responds(to: selector) || (forwardee?.responds(to: selector) ?? false)
         }
 
         // 有外部 delegate 时，只声称外部 delegate 真正实现的方法。
@@ -84,8 +89,22 @@ class DelegateProxy<Delegate: NSObjectProtocol>: NSObject {
     }
 }
 
-private extension AssociateKeys {
-    static let isSwizzled = AssociateKey<Bool>()
+/// 按 setter 选择器缓存 swizzle 标记，避免不同 setter 共用同一个关联键。
+private enum DelegateSetterSwizzleKeys {
+    private static var storage: [String: AssociateKey<Bool>] = [:]
+    private static let lock = NSRecursiveLock()
+
+    static func key(for setter: Selector) -> AssociateKey<Bool> {
+        let name = NSStringFromSelector(setter)
+        lock.lock()
+        defer { lock.unlock() }
+        if let existing = storage[name] {
+            return existing
+        }
+        let created = AssociateKey<Bool>()
+        storage[name] = created
+        return created
+    }
 }
 
 extension DelegateProxy {
@@ -129,9 +148,9 @@ extension DelegateProxy {
                 }
             }
 
-            // Hide the original setter, and redirect subsequent delegate assignment
-            // to the proxy.
-            instance.swizzle((setter, newSetterImpl), key: AssociateKeys.isSwizzled)
+            // 每个 setter 使用独立关联键。同一个对象上的第二个 delegate 槽位
+            // 不能因为第一个 setter 已经 swizzle 过就被跳过。
+            instance.swizzle((setter, newSetterImpl), key: DelegateSetterSwizzleKeys.key(for: setter))
 
             // As Objective-C classes may cache the information of their delegate at
             // the time the delegates are set, the information has to be "flushed"

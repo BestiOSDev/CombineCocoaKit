@@ -9,9 +9,6 @@ import UIKit
 import Combine
 
 @available(iOS 13.0, *)
-extension UIPickerView: LCombineXCompatible { }
-
-@available(iOS 13.0, *)
 extension LCombineXWrapper where Base: UIPickerView {
     public var didSelect: AnyPublisher<(row: Int, component: Int), Never> {
         let selector = #selector(UIPickerViewDelegate.pickerView(_:didSelectRow:inComponent:))

@@ -30,10 +30,20 @@ extension LCombineXWrapper where Base: UIControl {
         getter: @escaping (Base) -> Value,
         setter: @escaping (Base, Value) -> Void)
         -> ControlPropertyBinder<Value> {
-        let subject = CurrentValueSubject<Value, Never>(getter(self.base))
-        self.controlEvent(events).map(getter).subscribe(subject).cancel(by: self.base)
+        // 只在真正订阅时挂上 Target，取消订阅时由 controlEvent 立刻 removeTarget。
+        // 仅作为 Binder 写入时不会给控件添加 Target。
+        let publisher = Deferred { [weak base = self.base] () -> AnyPublisher<Value, Never> in
+            guard let base else {
+                return Empty().eraseToAnyPublisher()
+            }
+            return base.lx.controlEvent(events)
+                .map(getter)
+                .prepend(getter(base))
+                .eraseToAnyPublisher()
+        }
+        .eraseToAnyPublisher()
         let binder = UIBinder<Value>(target: self.base, action: setter)
-        return .init(publisher: subject.eraseToAnyPublisher(), binder: binder.eraseToAnyBinder())
+        return .init(publisher: publisher, binder: binder.eraseToAnyBinder())
     }
 }
 

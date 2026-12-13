@@ -28,6 +28,7 @@ extension LCombineXWrapper where Base: UIBarButtonItem {
 
 private extension AssociateKeys {
     static let barButtonItemTapTarget = AssociateKey<UIBarButtonItemTapTarget>()
+    static let barButtonItemSettersSwizzled = AssociateKey<Bool>()
 }
 
 @available(iOS 13.0, *)
@@ -49,15 +50,62 @@ private final class UIBarButtonItemTapTarget: NSObject {
     @objc private func handleTap(_ sender: Any?) {
         guard let item = item else { return }
         subject.send(item)
-        if let forwardTarget = forwardTarget,
-           let forwardAction = forwardAction,
-           forwardTarget.responds(to: forwardAction) {
-            _ = forwardTarget.perform(forwardAction, with: item)
+        guard let forwardAction else { return }
+        if let forwardTarget, forwardTarget !== self {
+            if forwardTarget.responds(to: forwardAction) {
+                _ = forwardTarget.perform(forwardAction, with: item)
+            }
+        } else if forwardTarget == nil {
+            // target 为空时走响应者链。
+            UIApplication.shared.sendAction(forwardAction, to: nil, from: item, for: nil)
         }
     }
 
     deinit {
         subject.send(completion: .finished)
+    }
+
+    /// 拦截后续的 `setTarget:` / `setAction:`，把外部赋值记到 forward 上，
+    /// 避免覆盖内部的 tap target。
+    func beginInterceptingAssignments() {
+        guard let item else { return }
+        let setTarget = #selector(setter: UIBarButtonItem.target)
+        let setAction = #selector(setter: UIBarButtonItem.action)
+
+        let setTargetBlock: @convention(block) (UIBarButtonItem, AnyObject?) -> Void = { object, target in
+            if let tap = object.cx.getAssociated(for: AssociateKeys.barButtonItemTapTarget) {
+                tap.forwardTarget = target
+                return
+            }
+            Self.invokeSuperSetter(of: object, selector: setTarget, value: target)
+        }
+        let setActionBlock: @convention(block) (UIBarButtonItem, Selector) -> Void = { object, action in
+            if let tap = object.cx.getAssociated(for: AssociateKeys.barButtonItemTapTarget) {
+                tap.forwardAction = action
+                return
+            }
+            Self.invokeSuperActionSetter(of: object, selector: setAction, action: action)
+        }
+
+        item.swizzle(
+            (setTarget, setTargetBlock as Any),
+            (setAction, setActionBlock as Any),
+            key: AssociateKeys.barButtonItemSettersSwizzled
+        )
+    }
+
+    private static func invokeSuperSetter(of object: UIBarButtonItem, selector: Selector, value: AnyObject?) {
+        guard let superclass = class_getSuperclass(object_getClass(object)!) else { return }
+        typealias Setter = @convention(c) (AnyObject, Selector, AnyObject?) -> Void
+        let imp = unsafeBitCast(class_getMethodImplementation(superclass, selector), to: Setter.self)
+        imp(object, selector, value)
+    }
+
+    private static func invokeSuperActionSetter(of object: UIBarButtonItem, selector: Selector, action: Selector) {
+        guard let superclass = class_getSuperclass(object_getClass(object)!) else { return }
+        typealias Setter = @convention(c) (AnyObject, Selector, Selector) -> Void
+        let imp = unsafeBitCast(class_getMethodImplementation(superclass, selector), to: Setter.self)
+        imp(object, selector, action)
     }
 
     static func shared(for item: UIBarButtonItem) -> UIBarButtonItemTapTarget {
@@ -66,6 +114,7 @@ private final class UIBarButtonItemTapTarget: NSObject {
         }
         let target = UIBarButtonItemTapTarget(item: item)
         item.cx.setAssociated(target, for: AssociateKeys.barButtonItemTapTarget)
+        target.beginInterceptingAssignments()
         return target
     }
 }

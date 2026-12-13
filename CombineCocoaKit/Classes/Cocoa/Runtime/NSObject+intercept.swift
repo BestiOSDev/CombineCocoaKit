@@ -218,7 +218,7 @@ private func enableMessageForwarding(_ realClass: AnyClass, _ selectorCache: Sel
         // inheritance hierarchy, or the default handler returned by the runtime
         // if it finds no implementation.
         typealias SuperForwardInvocation = @convention(c) (Unmanaged<NSObject>, Selector, AnyObject) -> Void
-        let forwardInvocationImp = ObjCSelector.methodSignatureForSelector.getMethod(in: perceivedClass)
+        let forwardInvocationImp = ObjCSelector.forwardInvocation.getMethod(in: perceivedClass)
         let forwardInvocation = unsafeBitCast(forwardInvocationImp, to: SuperForwardInvocation.self)
         forwardInvocation(objectRef, ObjCSelector.forwardInvocation.selector, invocation)
     }

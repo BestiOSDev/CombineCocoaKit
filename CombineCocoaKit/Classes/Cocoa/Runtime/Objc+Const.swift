@@ -29,8 +29,8 @@ enum ObjCSelector {
     var methodTypeEncoding: UnsafePointer<Int8> {
         switch self {
         case .forwardInvocation:            return StaticString.cPointer(to: "v@:@")
-        case .methodSignatureForSelector:   return StaticString.cPointer(to: "v@::")
-        case .class:                        return StaticString.cPointer(to: "v@::")
+        case .methodSignatureForSelector:   return StaticString.cPointer(to: "@@::")
+        case .class:                        return StaticString.cPointer(to: "#@:")
         }
     }
     
