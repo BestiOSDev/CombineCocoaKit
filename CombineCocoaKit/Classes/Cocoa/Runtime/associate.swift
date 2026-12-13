@@ -1,4 +1,7 @@
 import Foundation
+#if canImport(_CombineCocoaKitObjC)
+import _CombineCocoaKitObjC
+#endif
 
 enum AssociateKeys { }
 

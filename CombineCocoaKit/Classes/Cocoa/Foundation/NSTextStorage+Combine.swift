@@ -36,6 +36,7 @@ extension NSTextStorage {
 @available(OSX 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 private class NSTextStorageDelegateProxy: DelegateProxy<NSTextStorageDelegate>, NSTextStorageDelegate {
     @objc func textStorage(_ textStorage: NSTextStorage, didProcessEditing editedMask: NSTextStorage.EditActions, range editedRange: NSRange, changeInLength delta: Int) {
+        notifyIntercepted(#selector(NSTextStorageDelegate.textStorage(_:didProcessEditing:range:changeInLength:)), arguments: [textStorage, editedMask.rawValue, NSValue(range: editedRange), delta])
         forwardee?.textStorage?(textStorage, didProcessEditing: editedMask, range: editedRange, changeInLength: delta)
     }
 }

@@ -7,6 +7,7 @@
 
 #if canImport(Combine)
 
+import UIKit
 import Combine
 
 @available(iOS 13.0, *)

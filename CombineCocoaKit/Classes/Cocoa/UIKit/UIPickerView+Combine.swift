@@ -46,6 +46,7 @@ extension LCombineXWrapper where Base: UIPickerView {
 
 private class PickerViewDelegateProxy: DelegateProxy<UIPickerViewDelegate>, UIPickerViewDelegate {
     func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
+        notifyIntercepted(#selector(UIPickerViewDelegate.pickerView(_:didSelectRow:inComponent:)), arguments: [pickerView, row, component])
         forwardee?.pickerView?(pickerView, didSelectRow: row, inComponent: component)
     }
 }

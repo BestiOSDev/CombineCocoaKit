@@ -1,3 +1,8 @@
+import Foundation
+#if canImport(_CombineCocoaKitObjC)
+import _CombineCocoaKitObjC
+#endif
+
 private extension AssociateKeys {
     
     static let isSwizzled = AssociateKey<Bool>()

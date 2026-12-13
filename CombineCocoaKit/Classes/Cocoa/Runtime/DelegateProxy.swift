@@ -10,6 +10,19 @@ class DelegateProxy<Delegate: NSObjectProtocol>: NSObject {
 
     var interceptedSelectors: Set<Selector> = []
 
+    /// 每个被拦截 selector 对应一个 Subject。
+    ///
+    /// 旧实现依赖对 Proxy 实例做 ISA Swizzle + 消息转发（_objc_msgForward）
+    /// 来截获回调，再由 Proxy 的具体方法转发给 `forwardee`。这条链路要求
+    /// UIKit 的每一次回调都经过 `forwardInvocation:`，且 `responds(to:)`
+    /// 会因为 Proxy 类自身实现了方法而误报，最终表现为外部 delegate 与
+    /// Publisher 只有一个能收到回调，甚至在同一控件需要两个 Proxy 时崩溃。
+    ///
+    /// 现在改为显式分发：Proxy 的具体 delegate 方法被 UIKit 直接调用后，
+    /// 先向 Subject 发送事件（Publisher 收到），再转发给 `forwardee`
+    /// （外部 delegate 收到），两者天然同存。
+    private var subjects: [Selector: PassthroughSubject<[Any?], Never>] = [:]
+
     private let lifetime: Lifetime
     private let originalSetter: (AnyObject) -> Void
 
@@ -18,20 +31,41 @@ class DelegateProxy<Delegate: NSObjectProtocol>: NSObject {
         self.originalSetter = originalSetter
     }
 
+    deinit {
+        subjects.values.forEach { $0.send(completion: .finished) }
+    }
+
     override func forwardingTarget(for selector: Selector!) -> Any? {
         return interceptedSelectors.contains(selector) ? nil : forwardee
     }
 
     func intercept(_ selector: Selector) -> AnyPublisher<(), Never> {
-        interceptedSelectors.insert(selector)
-        originalSetter(self)
-        return self.cx.methodInvoked(for: selector).take(while: self.lifetime).eraseToAnyPublisher()
+        return subject(for: selector).map { _ in () }
+            .take(while: self.lifetime).eraseToAnyPublisher()
     }
 
     func intercept(_ selector: Selector) -> AnyPublisher<[Any?], Never> {
+        return subject(for: selector)
+            .take(while: self.lifetime).eraseToAnyPublisher()
+    }
+
+    private func subject(for selector: Selector) -> PassthroughSubject<[Any?], Never> {
         interceptedSelectors.insert(selector)
+        // 重新设置一次真实 delegate，刷新 UIKit 在设置 delegate 时
+        // 缓存的 respondsToSelector 结果。
         originalSetter(self)
-        return self.cx.publish(selector).take(while: self.lifetime).eraseToAnyPublisher()
+        if let subject = subjects[selector] {
+            return subject
+        }
+        let subject = PassthroughSubject<[Any?], Never>()
+        subjects[selector] = subject
+        return subject
+    }
+
+    /// 由 Proxy 的具体 delegate 方法调用：先把事件发给 Publisher 订阅者。
+    /// 调用方随后应把同一回调转发给 `forwardee`。
+    func notifyIntercepted(_ selector: Selector, arguments: [Any?] = []) {
+        subjects[selector]?.send(arguments)
     }
 
     override func responds(to selector: Selector!) -> Bool {
@@ -39,7 +73,14 @@ class DelegateProxy<Delegate: NSObjectProtocol>: NSObject {
             return true
         }
 
-        return (forwardee?.responds(to: selector) ?? false) || super.responds(to: selector)
+        // 有外部 delegate 时，只声称外部 delegate 真正实现的方法。
+        // 否则 UIKit 会以为 Proxy 实现了诸如 heightForRowAt 之类有返回值
+        // 的方法，即使外部 delegate 并没有实现，从而改变控件默认行为。
+        if let forwardee = forwardee {
+            return forwardee.responds(to: selector)
+        }
+
+        return super.responds(to: selector)
     }
 }
 

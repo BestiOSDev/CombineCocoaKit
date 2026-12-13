@@ -29,7 +29,7 @@
         <!--Combine-->
         <scene sceneID="Ufa-ow-MFu">
             <objects>
-                <viewController storyboardIdentifier="TableTableViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="eHp-Sj-E1D" customClass="TestPublisherViewController" customModule="LCombineExtension_Example" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="TableTableViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="eHp-Sj-E1D" customClass="TestPublisherViewController" customModule="CombineCocoaKit_Example" customModuleProvider="target" sceneMemberID="viewController">
                     <layoutGuides>
                         <viewControllerLayoutGuide type="top" id="G8I-N5-Een"/>
                         <viewControllerLayoutGuide type="bottom" id="ic6-N7-O4y"/>
@@ -84,7 +84,7 @@
         <!--View Controller-->
         <scene sceneID="dXw-vL-kdy">
             <objects>
-                <viewController id="1gl-gB-9ud" customClass="ViewController" customModule="LCombineExtension_Example" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController id="1gl-gB-9ud" customClass="ViewController" customModule="CombineCocoaKit_Example" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="5fn-rX-Kth">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -119,7 +119,7 @@
         <!--GitHub Signup - Vanilla Observables-->
         <scene sceneID="XWw-Wr-fW2">
             <objects>
-                <viewController storyboardIdentifier="GitHubSignupViewController1" useStoryboardIdentifierAsRestorationIdentifier="YES" id="zAL-ag-VLY" userLabel="GitHub Signup - Vanilla Observables" customClass="GitHubSignupViewController1" customModule="LCombineExtension_Example" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="GitHubSignupViewController1" useStoryboardIdentifierAsRestorationIdentifier="YES" id="zAL-ag-VLY" userLabel="GitHub Signup - Vanilla Observables" customClass="GitHubSignupViewController1" customModule="CombineCocoaKit_Example" customModuleProvider="target" sceneMemberID="viewController">
                     <layoutGuides>
                         <viewControllerLayoutGuide type="top" id="2yC-a5-Ndz"/>
                         <viewControllerLayoutGuide type="bottom" id="ie5-AH-gdC"/>

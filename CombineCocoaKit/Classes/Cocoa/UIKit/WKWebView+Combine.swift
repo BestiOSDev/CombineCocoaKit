@@ -56,18 +56,22 @@ public extension LCombineXWrapper where Base: WKWebView {
 @available(iOS 13.0, *)
 private class WKWebViewNavigationDelegate: DelegateProxy<WKNavigationDelegate>, WKNavigationDelegate {
     @objc func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
+        notifyIntercepted(#selector(WKNavigationDelegate.webView(_:didCommit:)), arguments: [webView, navigation as Any])
         forwardee?.webView?(webView, didCommit: navigation)
     }
-    
+
     @objc func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
+        notifyIntercepted(#selector(WKNavigationDelegate.webView(_:didStartProvisionalNavigation:)), arguments: [webView, navigation as Any])
         forwardee?.webView?(webView, didStartProvisionalNavigation: navigation)
     }
-    
+
     @objc func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        notifyIntercepted(#selector(WKNavigationDelegate.webView(_:didFinish:)), arguments: [webView, navigation as Any])
         forwardee?.webView?(webView, didFinish: navigation)
     }
-    
+
     @objc func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: any Error) {
+        notifyIntercepted(#selector(WKNavigationDelegate.webView(_:didFailProvisionalNavigation:withError:)), arguments: [webView, navigation as Any, error])
         forwardee?.webView?(webView, didFailProvisionalNavigation: navigation, withError: error)
     }
 }

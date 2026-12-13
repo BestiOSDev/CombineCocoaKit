@@ -76,14 +76,17 @@ extension LCombineXWrapper where Base: UITextField {
 
 private class TextFieldDelegateProxy: DelegateProxy<UITextFieldDelegate>, UITextFieldDelegate {
     @objc func textFieldDidBeginEditing(_ textField: UITextField) {
+        notifyIntercepted(#selector(UITextFieldDelegate.textFieldDidBeginEditing(_:)), arguments: [textField])
         forwardee?.textFieldDidBeginEditing?(textField)
     }
-    
+
     @objc func textFieldDidEndEditing(_ textField: UITextField) {
+        notifyIntercepted(#selector(UITextFieldDelegate.textFieldDidEndEditing(_:)), arguments: [textField])
         forwardee?.textFieldDidEndEditing?(textField)
     }
-    
+
     @objc func textFieldDidChangeSelection(_ textField: UITextField) {
+        notifyIntercepted(#selector(UITextFieldDelegate.textFieldDidChangeSelection(_:)), arguments: [textField])
         forwardee?.textFieldDidChangeSelection?(textField)
     }
 }

@@ -24,46 +24,57 @@ class TableViewController: UIViewController {
         self.tableView.delegate = self
         self.tableView.dataSource = self
         self.tableView.register(UITableViewCell.self, forCellReuseIdentifier: "kCellIdentifier")
+        debugPrint("[TableVC] viewDidLoad: delegate=\(String(describing: tableView.delegate)), dataSource=\(String(describing: tableView.dataSource))")
         registerPublisher()
+        debugPrint("[TableVC] registerPublisher done: delegate=\(String(describing: tableView.delegate))")
     }
     
     func registerPublisher() {
         self.tableView.lx.willDisplayCellPublisher.sink { (cell, indexPath) in
-            debugPrint("willDisplayCellPublisher cell.textLabel.text = \(cell.textLabel?.text ?? "")")
+            debugPrint("[Publisher] willDisplayCell row=\(indexPath.row) text=\(cell.textLabel?.text ?? "")")
         }.store(in: &self.cancelables)
         
         self.tableView.lx.willDisplayHeaderViewPublisher.sink { (headerView: UIView, section: Int) in
             headerView.backgroundColor = .red
-            debugPrint("headerView = \(headerView), section = \(section)")
+            debugPrint("[Publisher] willDisplayHeaderView section=\(section) view=\(headerView)")
         }.store(in: &cancelables)
         
         self.tableView.lx.willDisplayFooterViewPublisher.sink { (footerView: UIView, section: Int) in
             footerView.backgroundColor = .yellow
-            debugPrint("footerView = \(footerView), section = \(section)")
+            debugPrint("[Publisher] willDisplayFooterView section=\(section) view=\(footerView)")
         }.store(in: &cancelables)
         
         self.tableView.lx.didEndDisplayingCellPublisher.sink { (cell: UITableViewCell, indexPath: IndexPath) in
             cell.backgroundColor = .white
-            debugPrint("didEndDisplayingCellPublisher cell.textLabel.text = \(cell.textLabel?.text ?? "")")
+            debugPrint("[Publisher] didEndDisplayingCell row=\(indexPath.row) text=\(cell.textLabel?.text ?? "")")
         }.store(in: &cancelables)
         
-        self.tableView.lx.didEndDisplayingHeaderViewPublisher.sink { (headerView: UIView, section: Int) in
-            debugPrint("didEndDisplayingHeaderViewPublisher")
+        self.tableView.lx.didEndDisplayingHeaderViewPublisher.sink { (_: UIView, section: Int) in
+            debugPrint("[Publisher] didEndDisplayingHeaderView section=\(section)")
         }.store(in: &cancelables)
         
-        self.tableView.lx.didEndDisplayingFooterViewPublisher.sink { (headerView: UIView, section: Int) in
-            debugPrint("didEndDisplayingFooterViewPublisher")
+        self.tableView.lx.didEndDisplayingFooterViewPublisher.sink { (_: UIView, section: Int) in
+            debugPrint("[Publisher] didEndDisplayingFooterView section=\(section)")
         }.store(in: &cancelables)
         
-        self.tableView.lx.heightForRowAtPublisher.sink { (indexPath: IndexPath)  in
-            debugPrint("heightForRowAtPublisher")
+        self.tableView.lx.heightForRowAtPublisher.sink { (indexPath: IndexPath) in
+            debugPrint("[Publisher] heightForRowAt row=\(indexPath.row)")
         }.store(in: &cancelables)
+        
+        self.tableView.lx.didSelectRowPublisher.sink { indexPath in
+            debugPrint("[Publisher] didSelectRow row=\(indexPath.row)")
+        }.store(in: &cancelables)
+        
+        self.tableView.lx.didScrollPublisher.sink {
+            debugPrint("[Publisher] didScroll contentOffset=\(self.tableView.contentOffset)")
+        }.store(in: &cancelables)
+        
         // 修复单例类使用同一个publisher， 多次订阅时 无法相应 receiveValue 事件
         SingletonClass.shared.publisher.sink { value in
-            print("TableViewController1 \(value)")
+            debugPrint("[Publisher] SingletonClass subscribe#1 value=\(value)")
         }.store(in: &cancelables)
         SingletonClass.shared.publisher.sink { value in
-            print("TableViewController2 \(value)")
+            debugPrint("[Publisher] SingletonClass subscribe#2 value=\(value)")
         }.store(in: &cancelables)
     }
 
@@ -84,6 +95,7 @@ extension TableViewController: UITableViewDataSource, UITableViewDelegate {
     }
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+        debugPrint("[Delegate] heightForRowAt row=\(indexPath.row)")
         return 44.0
     }
     
@@ -108,24 +120,29 @@ extension TableViewController: UITableViewDataSource, UITableViewDelegate {
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        debugPrint("[Delegate] didSelectRowAt row=\(indexPath.row)")
         SingletonClass.shared.publisher.accept(indexPath.row)
     }
     
     func tableView(_ tableView: UITableView, willDisplayHeaderView view: UIView, forSection section: Int) {
-        debugPrint("willDisplayHeaderView")
+        debugPrint("[Delegate] willDisplayHeaderView section=\(section)")
     }
     
     func tableView(_ tableView: UITableView, willDisplay cell: UITableViewCell, forRowAt indexPath: IndexPath) {
-        debugPrint("willDisplay cell")
+        debugPrint("[Delegate] willDisplayCell row=\(indexPath.row) text=\(cell.textLabel?.text ?? "")")
     }
     
     func tableView(_ tableView: UITableView, willDisplayFooterView view: UIView, forSection section: Int) {
-        debugPrint("willDisplayFooterView")
+        debugPrint("[Delegate] willDisplayFooterView section=\(section)")
     }
     
     func tableView(_ tableView: UITableView, didEndDisplaying cell: UITableViewCell, forRowAt indexPath: IndexPath) {
+        debugPrint("[Delegate] didEndDisplayingCell row=\(indexPath.row) text=\(cell.textLabel?.text ?? "")")
         cell.backgroundColor = .white
     }
     
+    func scrollViewDidScroll(_ scrollView: UIScrollView) {
+        debugPrint("[Delegate] scrollViewDidScroll contentOffset=\(scrollView.contentOffset)")
+    }
+    
 }
-

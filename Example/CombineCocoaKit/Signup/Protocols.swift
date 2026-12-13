@@ -6,6 +6,7 @@
 //  Copyright © 2015 Krunoslav Zaher. All rights reserved.
 //
 
+import UIKit
 import Combine
 import CombineCocoaKit
 
