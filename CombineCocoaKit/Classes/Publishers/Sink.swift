@@ -6,7 +6,6 @@
 //  Copyright © 2020 Combine Community. All rights reserved.
 //
 
-#if canImport(Combine)
 import Combine
 
 /// A generic sink using an underlying demand buffer to balance
@@ -112,4 +111,3 @@ class Sink<Upstream: Publisher, Downstream: Subscriber>: Subscriber {
 
     deinit { cancelUpstream() }
 }
-#endif

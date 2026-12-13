@@ -4,7 +4,6 @@
 //
 //  Created by dongzb01 on 2022/7/28.
 //
-#if canImport(Combine)
 
 import Foundation
 @_exported import Combine
@@ -40,6 +39,5 @@ extension LCombineXCompatible {
     }
 }
 
-#endif
 
 

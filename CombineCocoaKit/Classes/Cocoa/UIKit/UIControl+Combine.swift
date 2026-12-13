@@ -16,8 +16,16 @@ public extension LCombineXWrapper where Base: UIControl {
     /// - Parameter events: 事件类型
     /// - Returns: 返回事件发布者对象
     func controlEvent(_ events: UIControl.Event) -> AnyPublisher<Base, Never> {
-        // 对 publisher 类型擦除不想暴露给外界 ControlEventPublisher 类型Publisher
-        return ControlEventPublisher.init(control: self.base, events: events).eraseToAnyPublisher()
+        Publishers.CombineControlTargetPublisher(
+            control: self.base,
+            addTargetAction: { control, target, action in
+                control.addTarget(target, action: action, for: events)
+            },
+            removeTargetAction: { control, target, action in
+                control?.removeTarget(target, action: action, for: events)
+            }
+        )
+        .eraseToAnyPublisher()
     }
     /// 单向绑定 给button设置isEnabled
     /// - Parameter state: state

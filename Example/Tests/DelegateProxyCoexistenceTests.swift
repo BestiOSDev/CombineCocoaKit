@@ -1,7 +1,7 @@
 import Testing
 import UIKit
 import Combine
-import CombineCocoaKit
+@testable import ExampleApp
 
 private final class TableDelegateRecorder: NSObject, UITableViewDelegate, UITableViewDataSource, UIScrollViewDelegate {
     var willDisplayCount = 0

@@ -5,7 +5,6 @@
 //  Created by dongzb01 on 2022/7/26.
 //
 
-#if canImport(Combine)
 import Combine
 
 @available(OSX 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
@@ -82,5 +81,4 @@ private func makeCombinedQuads<Output, Failure: Swift.Error>(
             .eraseToAnyPublisher()
     }
 }
-#endif
 

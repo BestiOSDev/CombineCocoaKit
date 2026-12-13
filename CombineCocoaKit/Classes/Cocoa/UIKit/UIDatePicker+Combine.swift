@@ -5,7 +5,6 @@
 //  Created by dzb0409 on 2024/12/16.
 //
 
-#if canImport(Combine)
 
 import UIKit
 import Combine
@@ -39,4 +38,3 @@ public extension LCombineXWrapper where Base: UIDatePicker {
     }
 }
 
-#endif

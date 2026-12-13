@@ -6,7 +6,6 @@
 //  Copyright © 2020 Combine Community. All rights reserved.
 //
 
-#if canImport(Combine)
 import Combine
 
 // MARK: - Collection Helpers
@@ -21,4 +20,3 @@ public extension Collection where Element: Publisher {
 		Publishers.MergeMany(self).eraseToAnyPublisher()
     }
 }
-#endif

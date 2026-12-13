@@ -6,6 +6,22 @@
       parallelizeBuildables = "YES"
       buildImplicitDependencies = "YES"
       buildArchitectures = "Automatic">
+      <BuildActionEntries>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "YES"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "607FACE41AFB9204008FA782"
+               BuildableName = "CombineCocoaKit_Tests.xctest"
+               BlueprintName = "CombineCocoaKit_Tests"
+               ReferencedContainer = "container:CombineCocoaKit.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+      </BuildActionEntries>
    </BuildAction>
    <TestAction
       buildConfiguration = "Debug"
@@ -20,6 +36,7 @@
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "607FACE41AFB9204008FA782"
                BuildableName = "CombineCocoaKit_Tests.xctest"
+               BlueprintName = "CombineCocoaKit_Tests"
                ReferencedContainer = "container:CombineCocoaKit.xcodeproj">
             </BuildableReference>
          </TestableReference>

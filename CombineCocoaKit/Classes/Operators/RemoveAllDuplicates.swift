@@ -6,7 +6,6 @@
 //  Created by dzb0409 on 2024/12/19.
 //
 
-#if canImport(Combine)
 import Combine
 /*
  removeDuplicates 操作符将阻止 Observable 发出相同的元素。如果后一个元素和前一个元素是相同的，那么这个元素将不会被发出来。如果后一个元素和前一个元素不相同，那么这个元素才会被发出来。
@@ -69,4 +68,3 @@ public extension Publisher {
         }
     }
 }
-#endif

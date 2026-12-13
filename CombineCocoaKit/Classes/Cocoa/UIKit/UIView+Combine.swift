@@ -5,7 +5,6 @@
 //  Created by dzb0409 on 2024/12/25.
 //
 
-#if canImport(Combine)
 
 import UIKit
 import Combine
@@ -18,4 +17,3 @@ extension LCombineXWrapper where Base: UIView {
     }
 }
 
-#endif

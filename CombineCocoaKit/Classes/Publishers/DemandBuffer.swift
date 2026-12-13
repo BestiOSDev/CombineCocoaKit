@@ -6,7 +6,6 @@
 //  Copyright © 2020 Combine Community. All rights reserved.
 //
 
-#if canImport(Combine)
 import Combine
 import class Foundation.NSRecursiveLock
 
@@ -150,4 +149,3 @@ extension Optional where Wrapped == Subscription {
         self = nil
     }
 }
-#endif

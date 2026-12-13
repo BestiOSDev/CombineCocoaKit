@@ -6,7 +6,6 @@
 //  Copyright © 2020 Combine Community. All rights reserved.
 //
 
-#if canImport(Combine)
 import Combine
 
 @available(OSX 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
@@ -36,4 +35,3 @@ public extension Publisher where Output: Collection {
         map { $0.map(transform) }
     }
 }
-#endif

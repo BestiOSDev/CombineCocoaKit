@@ -5,7 +5,6 @@
 //  Created by dzb0409 on 2024/12/23.
 //
 
-#if canImport(Combine)
 
 import UIKit
 import Combine
@@ -113,4 +112,3 @@ private class ImagePickerControllerDelegate: DelegateProxy<UIImagePickerControll
     }
 }
 
-#endif

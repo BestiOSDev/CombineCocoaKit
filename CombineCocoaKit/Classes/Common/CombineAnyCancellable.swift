@@ -5,7 +5,6 @@
 //  Created by dongzb01 on 2022/10/20.
 //
 
-#if canImport(Combine)
 
 import Foundation
 import Combine
@@ -16,4 +15,3 @@ public class CombineAnyCancellable {
     public lazy var set: Set<AnyCancellable> = .init()
 }
 
-#endif
