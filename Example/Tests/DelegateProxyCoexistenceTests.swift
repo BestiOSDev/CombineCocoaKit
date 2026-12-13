@@ -1,4 +1,4 @@
-import XCTest
+import Testing
 import UIKit
 import Combine
 import CombineCocoaKit
@@ -34,16 +34,15 @@ private final class ScrollDelegateRecorder: NSObject, UIScrollViewDelegate {
     func scrollViewDidScroll(_ scrollView: UIScrollView) { didScrollCount += 1 }
 }
 
-final class DelegateProxyCoexistenceTests: XCTestCase {
-    private var cancellables: Set<AnyCancellable> = []
+@Suite("DelegateProxy coexistence")
+struct DelegateProxyCoexistenceTests {
 
-    override func tearDown() {
-        cancellables.removeAll()
-        super.tearDown()
-    }
+    @Test("willDisplay — delegate set before publisher, both receive")
+    @MainActor
+    func willDisplay_delegateSetBeforePublisher_bothReceive() {
+        var cancellables = Set<AnyCancellable>()
+        defer { cancellables.removeAll() }
 
-    // delegate 先设置，之后订阅 publisher：两者都应收到 willDisplay
-    func testWillDisplay_delegateSetBeforePublisher_bothReceive() {
         let tableView = UITableView(frame: CGRect(x: 0, y: 0, width: 320, height: 480))
         let recorder = TableDelegateRecorder()
         tableView.delegate = recorder
@@ -58,15 +57,18 @@ final class DelegateProxyCoexistenceTests: XCTestCase {
         let indexPath = IndexPath(row: 3, section: 0)
         tableView.delegate?.tableView?(tableView, willDisplay: cell, forRowAt: indexPath)
 
-        XCTAssertEqual(recorder.willDisplayCount, 1, "外部 delegate 的 willDisplay 应被调用")
-        XCTAssertEqual(published.count, 1, "willDisplayCellPublisher 应收到事件")
-        XCTAssertEqual(published.first?.1, indexPath)
-        XCTAssertTrue(published.first?.0 === cell)
-        _ = recorder
+        #expect(recorder.willDisplayCount == 1)
+        #expect(published.count == 1)
+        #expect(published.first?.1 == indexPath)
+        #expect(published.first?.0 === cell)
     }
 
-    // 先订阅 publisher，之后再设置 delegate：两者都应收到 willDisplay
-    func testWillDisplay_delegateSetAfterPublisher_bothReceive() {
+    @Test("willDisplay — delegate set after publisher, both receive")
+    @MainActor
+    func willDisplay_delegateSetAfterPublisher_bothReceive() {
+        var cancellables = Set<AnyCancellable>()
+        defer { cancellables.removeAll() }
+
         let tableView = UITableView(frame: CGRect(x: 0, y: 0, width: 320, height: 480))
         let recorder = TableDelegateRecorder()
         tableView.dataSource = recorder
@@ -77,16 +79,18 @@ final class DelegateProxyCoexistenceTests: XCTestCase {
             .store(in: &cancellables)
 
         tableView.delegate = recorder
-
         tableView.delegate?.tableView?(tableView, willDisplay: UITableViewCell(), forRowAt: IndexPath(row: 0, section: 0))
 
-        XCTAssertEqual(recorder.willDisplayCount, 1, "publisher 之后设置的 delegate 仍应收到 willDisplay")
-        XCTAssertEqual(publishedCount, 1, "willDisplayCellPublisher 应收到事件")
-        _ = recorder
+        #expect(recorder.willDisplayCount == 1)
+        #expect(publishedCount == 1)
     }
 
-    // 订阅后更换 delegate：publisher 继续工作，新 delegate 收到、旧 delegate 不再收到
-    func testWillDisplay_delegateReplacedAfterPublisher_newDelegateAndPublisherReceive() {
+    @Test("willDisplay — replacing delegate after publisher, new delegate and publisher receive")
+    @MainActor
+    func willDisplay_delegateReplacedAfterPublisher_newDelegateAndPublisherReceive() {
+        var cancellables = Set<AnyCancellable>()
+        defer { cancellables.removeAll() }
+
         let tableView = UITableView(frame: CGRect(x: 0, y: 0, width: 320, height: 480))
         let oldRecorder = TableDelegateRecorder()
         let newRecorder = TableDelegateRecorder()
@@ -101,14 +105,17 @@ final class DelegateProxyCoexistenceTests: XCTestCase {
         tableView.delegate = newRecorder
         tableView.delegate?.tableView?(tableView, willDisplay: UITableViewCell(), forRowAt: IndexPath(row: 1, section: 0))
 
-        XCTAssertEqual(oldRecorder.willDisplayCount, 0)
-        XCTAssertEqual(newRecorder.willDisplayCount, 1)
-        XCTAssertEqual(publishedCount, 1)
-        _ = (oldRecorder, newRecorder)
+        #expect(oldRecorder.willDisplayCount == 0)
+        #expect(newRecorder.willDisplayCount == 1)
+        #expect(publishedCount == 1)
     }
 
-    // UITableView 上同时订阅 UIScrollViewDelegate 与 UITableViewDelegate 的 publisher
-    func testTableView_scrollAndTablePublishersCoexistWithDelegate() {
+    @Test("UITableView — scroll and table publishers coexist with delegate")
+    @MainActor
+    func tableView_scrollAndTablePublishersCoexistWithDelegate() {
+        var cancellables = Set<AnyCancellable>()
+        defer { cancellables.removeAll() }
+
         let tableView = UITableView(frame: CGRect(x: 0, y: 0, width: 320, height: 480))
         let recorder = TableDelegateRecorder()
         tableView.delegate = recorder
@@ -126,15 +133,18 @@ final class DelegateProxyCoexistenceTests: XCTestCase {
         tableView.delegate?.tableView?(tableView, willDisplay: UITableViewCell(), forRowAt: IndexPath(row: 0, section: 0))
         (tableView.delegate as? UIScrollViewDelegate)?.scrollViewDidScroll?(tableView)
 
-        XCTAssertEqual(recorder.willDisplayCount, 1)
-        XCTAssertEqual(willDisplayCount, 1)
-        XCTAssertEqual(recorder.didScrollCount, 1, "外部 delegate 的 scrollViewDidScroll 应被调用")
-        XCTAssertEqual(didScrollCount, 1, "didScrollPublisher 应收到事件")
-        _ = recorder
+        #expect(recorder.willDisplayCount == 1)
+        #expect(willDisplayCount == 1)
+        #expect(recorder.didScrollCount == 1)
+        #expect(didScrollCount == 1)
     }
 
-    // 纯 UIScrollView：delegate 与 didScrollPublisher 同存
-    func testScrollView_didScroll_bothReceive() {
+    @Test("UIScrollView — didScroll publisher and delegate both receive")
+    @MainActor
+    func scrollView_didScroll_bothReceive() {
+        var cancellables = Set<AnyCancellable>()
+        defer { cancellables.removeAll() }
+
         let scrollView = UIScrollView(frame: CGRect(x: 0, y: 0, width: 320, height: 480))
         let recorder = ScrollDelegateRecorder()
         scrollView.delegate = recorder
@@ -146,13 +156,16 @@ final class DelegateProxyCoexistenceTests: XCTestCase {
 
         scrollView.delegate?.scrollViewDidScroll?(scrollView)
 
-        XCTAssertEqual(recorder.didScrollCount, 1)
-        XCTAssertEqual(publishedCount, 1)
-        _ = recorder
+        #expect(recorder.didScrollCount == 1)
+        #expect(publishedCount == 1)
     }
 
-    // didSelect 同存
-    func testDidSelect_bothReceive() {
+    @Test("didSelect — publisher and delegate both receive")
+    @MainActor
+    func didSelect_bothReceive() {
+        var cancellables = Set<AnyCancellable>()
+        defer { cancellables.removeAll() }
+
         let tableView = UITableView(frame: CGRect(x: 0, y: 0, width: 320, height: 480))
         let recorder = TableDelegateRecorder()
         tableView.delegate = recorder
@@ -166,13 +179,16 @@ final class DelegateProxyCoexistenceTests: XCTestCase {
         let indexPath = IndexPath(row: 5, section: 0)
         tableView.delegate?.tableView?(tableView, didSelectRowAt: indexPath)
 
-        XCTAssertEqual(recorder.didSelectCount, 1)
-        XCTAssertEqual(published, [indexPath])
-        _ = recorder
+        #expect(recorder.didSelectCount == 1)
+        #expect(published == [indexPath])
     }
 
-    // 有返回值的 delegate 方法：publisher 只观察，返回值仍来自外部 delegate
-    func testHeightForRowAt_publisherObservesAndDelegateProvidesReturnValue() {
+    @Test("heightForRowAt — publisher observes, delegate provides return value")
+    @MainActor
+    func heightForRowAt_publisherObservesAndDelegateProvidesReturnValue() {
+        var cancellables = Set<AnyCancellable>()
+        defer { cancellables.removeAll() }
+
         let tableView = UITableView(frame: CGRect(x: 0, y: 0, width: 320, height: 480))
         let recorder = TableDelegateRecorder()
         recorder.heightForRow = 66
@@ -186,13 +202,16 @@ final class DelegateProxyCoexistenceTests: XCTestCase {
 
         let height = tableView.delegate?.tableView?(tableView, heightForRowAt: IndexPath(row: 0, section: 0))
 
-        XCTAssertEqual(height, 66)
-        XCTAssertEqual(publishedCount, 1)
-        _ = recorder
+        #expect(height == 66)
+        #expect(publishedCount == 1)
     }
 
-    // scrollViewWillBeginDragging 在旧实现中 Proxy 没有对应方法，publisher 与 delegate 无法同存
-    func testTableView_willBeginDragging_bothReceive() {
+    @Test("willBeginDragging — publisher and proxy both receive")
+    @MainActor
+    func tableView_willBeginDragging_bothReceive() {
+        var cancellables = Set<AnyCancellable>()
+        defer { cancellables.removeAll() }
+
         let tableView = UITableView(frame: CGRect(x: 0, y: 0, width: 320, height: 480))
         let recorder = TableDelegateRecorder()
         tableView.delegate = recorder
@@ -205,12 +224,15 @@ final class DelegateProxyCoexistenceTests: XCTestCase {
 
         (tableView.delegate as? UIScrollViewDelegate)?.scrollViewWillBeginDragging?(tableView)
 
-        XCTAssertEqual(publishedCount, 1)
-        _ = recorder
+        #expect(publishedCount == 1)
     }
 
-    // 真实显示流程：tableView 进入 window 后，delegate 与 publisher 都应收到 willDisplay
-    func testWillDisplay_realDisplay_bothReceive() {
+    @Test("willDisplay — real layout path, delegate and publisher both receive")
+    @MainActor
+    func willDisplay_realDisplay_bothReceive() async throws {
+        var cancellables = Set<AnyCancellable>()
+        defer { cancellables.removeAll() }
+
         let tableView = UITableView(frame: CGRect(x: 0, y: 0, width: 320, height: 480))
         tableView.register(UITableViewCell.self, forCellReuseIdentifier: "cell")
         let recorder = TableDelegateRecorder()
@@ -228,14 +250,11 @@ final class DelegateProxyCoexistenceTests: XCTestCase {
         tableView.reloadData()
         tableView.layoutIfNeeded()
 
-        let exp = expectation(description: "display")
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { exp.fulfill() }
-        wait(for: [exp], timeout: 2)
+        try await Task.sleep(nanoseconds: 500_000_000)
 
-        XCTAssertGreaterThan(recorder.willDisplayCount, 0, "真实显示时外部 delegate 应收到 willDisplay")
-        XCTAssertGreaterThan(publishedCount, 0, "真实显示时 publisher 应收到 willDisplay")
-        XCTAssertEqual(recorder.willDisplayCount, publishedCount)
-        _ = recorder
+        #expect(recorder.willDisplayCount > 0)
+        #expect(publishedCount > 0)
+        #expect(recorder.willDisplayCount == publishedCount)
         _ = window
     }
 }

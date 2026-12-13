@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		A9B8C7D62F10000100000001 /* DelegateProxyCoexistenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9B8C7D62F10000100000002 /* DelegateProxyCoexistenceTests.swift */; };
+		A9B8C7D62F10000100000004 /* ControlTargetPublisherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9B8C7D62F10000100000005 /* ControlTargetPublisherTests.swift */; };
 		A9B8C7D62F10000100000003 /* CombineCocoaKit in Frameworks */ = {isa = PBXBuildFile; productRef = A1B2C3D41AFB9204008FA712 /* CombineCocoaKit */; };
 		A1B2C3D41AFB9204008FA701 /* SnapKit in Frameworks */ = {isa = PBXBuildFile; productRef = A1B2C3D41AFB9204008FA711 /* SnapKit */; };
 		A1B2C3D41AFB9204008FA702 /* CombineCocoaKit in Frameworks */ = {isa = PBXBuildFile; productRef = A1B2C3D41AFB9204008FA712 /* CombineCocoaKit */; };
@@ -48,6 +49,7 @@
 
 /* Begin PBXFileReference section */
 		A9B8C7D62F10000100000002 /* DelegateProxyCoexistenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DelegateProxyCoexistenceTests.swift; sourceTree = "<group>"; };
+		A9B8C7D62F10000100000005 /* ControlTargetPublisherTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlTargetPublisherTests.swift; sourceTree = "<group>"; };
 		54AFE8C7A26543566D5765E4 /* README.md */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = ../README.md; sourceTree = "<group>"; };
 		607FACD01AFB9204008FA782 /* CombineCocoaKit_Example.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CombineCocoaKit_Example.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		607FACD41AFB9204008FA782 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -162,6 +164,7 @@
 			isa = PBXGroup;
 			children = (
 				A9B8C7D62F10000100000002 /* DelegateProxyCoexistenceTests.swift */,
+				A9B8C7D62F10000100000005 /* ControlTargetPublisherTests.swift */,
 				607FACE91AFB9204008FA782 /* Supporting Files */,
 			);
 			path = Tests;
@@ -341,6 +344,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A9B8C7D62F10000100000001 /* DelegateProxyCoexistenceTests.swift in Sources */,
+				A9B8C7D62F10000100000004 /* ControlTargetPublisherTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -512,7 +516,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_SWIFT3_OBJC_INFERENCE = Default;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 5.10;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CombineCocoaKit_Example.app/CombineCocoaKit_Example";
 			};
 			name = Debug;
@@ -530,7 +534,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_SWIFT3_OBJC_INFERENCE = Default;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 5.10;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CombineCocoaKit_Example.app/CombineCocoaKit_Example";
 			};
 			name = Release;

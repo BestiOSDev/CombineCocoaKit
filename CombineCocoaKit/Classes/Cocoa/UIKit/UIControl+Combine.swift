@@ -1,6 +1,6 @@
 //
-//  UIControl+ControlEventPublisher.swift
-//  AFNetworking
+//  UIControl+Combine.swift
+//  CombineCocoaKit
 //
 //  Created by dongzb01 on 2022/7/27.
 //

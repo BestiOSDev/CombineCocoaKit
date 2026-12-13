@@ -1,5 +1,5 @@
 //
-//  UIButtonExt.swift
+//  UIButton+Combine.swift
 //  CombineCocoaKit
 //
 //  Created by dongzb01 on 2022/7/28.
@@ -9,7 +9,7 @@ import UIKit
 import Combine
 
 @available(iOS 13.0, *)
-extension LAnyXWrapper where Base: UIButton {
+public extension LCombineXWrapper where Base: UIButton {
     
     public var tapPublisher: AnyPublisher<Base, Never> {
         return self.controlEvent(.touchUpInside)

@@ -15,7 +15,7 @@ extension UIGestureRecognizer: LCombineXCompatible { }
 // MARK: - Gesture Publishers
 @available(iOS 13.0, *)
 extension LCombineXWrapper where Base: UITapGestureRecognizer {
-    /// A publisher which emits when this Pinch Gesture Recognizer is triggered
+    /// A publisher which emits when this Tap Gesture Recognizer is triggered
     public var tapPublisher: AnyPublisher<UITapGestureRecognizer, Never> {
         gesturePublisher(for: self.base)
     }
@@ -71,18 +71,18 @@ extension LCombineXWrapper where Base: UILongPressGestureRecognizer {
 
 // MARK: - Private Helpers
 
-// A private generic helper function which returns the provided
-// generic publisher whenever its specific event occurs.
+/// Uses `CombineControlTargetPublisher` (addTarget / removeTarget + weak control).
+/// Gestures support multiple targets, so multi-subscribe is safe.
 @available(iOS 13.0, *)
 private func gesturePublisher<Gesture: UIGestureRecognizer>(for gesture: Gesture) -> AnyPublisher<Gesture, Never> {
-    let publisher = Publishers.CombineControlTargetPublisher(control: gesture, addTargetAction: { gesture, target, action in
-        gesture.addTarget(target, action: action)
-    }, removeTargetAction: { gesture, target, action in
-        gesture?.removeTarget(target, action: action)
-    }).subscribe(on: DispatchQueue.main)
-        .map { output -> Gesture in
-            output
-        }.eraseToAnyPublisher()
-    return publisher
+    Publishers.CombineControlTargetPublisher(
+        control: gesture,
+        addTargetAction: { gesture, target, action in
+            gesture.addTarget(target, action: action)
+        },
+        removeTargetAction: { gesture, target, action in
+            gesture?.removeTarget(target, action: action)
+        }
+    )
+    .eraseToAnyPublisher()
 }
-

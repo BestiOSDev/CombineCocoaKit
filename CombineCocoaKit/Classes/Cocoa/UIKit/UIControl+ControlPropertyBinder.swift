@@ -16,6 +16,15 @@ extension Cancellable where Self: AnyObject {
 }
 
 extension LCombineXWrapper where Base: UIControl {
+    /// 双向控件属性：订阅侧发出控件当前值，绑定侧写回控件。
+    ///
+    /// - Note: 通过 binder 写入若触发同一组 `events`（例如 `.valueChanged`），
+    ///   会再次经 `controlEvent` 回写到内部 `CurrentValueSubject`（与 RxCocoa `ControlProperty` 类似）。
+    ///   每次调用都会新建一条订阅链，不会跨调用共享。
+    /// - Parameters:
+    ///   - events: 驱动读侧更新的控件事件
+    ///   - getter: 从控件读取当前值
+    ///   - setter: 将值写回控件
     func controlProperty<Value>(
         events: UIControl.Event,
         getter: @escaping (Base) -> Value,

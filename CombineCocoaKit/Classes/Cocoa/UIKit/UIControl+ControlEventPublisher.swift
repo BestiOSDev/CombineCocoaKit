@@ -32,7 +32,7 @@ struct ControlEventPublisher<Control: UIControl>: Publisher {
     }
 }
 
-private class UIControlTarget<Control: UIControl>: Cancellable {
+private final class UIControlTarget<Control: UIControl>: NSObject, Cancellable {
     
     weak var control: Control?
     
@@ -45,7 +45,7 @@ private class UIControlTarget<Control: UIControl>: Cancellable {
         self.control = control
         self.events = events
         self.callback = callback
-        
+        super.init()
         self.control?.addTarget(self, action: #selector(self.run), for: events)
     }
     
@@ -59,5 +59,6 @@ private class UIControlTarget<Control: UIControl>: Cancellable {
     func cancel() {
         self.control?.removeTarget(self, action: #selector(self.run), for: self.events)
         self.callback = nil
+        self.control = nil
     }
 }
